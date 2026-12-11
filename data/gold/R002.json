@@ -1,0 +1,13 @@
+{
+  "record_id": "R002",
+  "patient_id": "P002",
+  "sex": "M",
+  "age": 63,
+  "specimen": "血清",
+  "collected_at": "2026-11-05T09:10",
+  "results": [
+    {"item": "丙氨酸氨基转移酶", "value": 35, "unit": "U/L", "ref_low": 7, "ref_high": 40},
+    {"item": "肌酐", "value": 88, "unit": "umol/L", "ref_low": 57, "ref_high": 97},
+    {"item": "血钾", "value": 4.2, "unit": "mmol/L", "ref_low": 3.5, "ref_high": 5.3}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "record_id": "R002",
+  "results": [
+    {"item": "丙氨酸氨基转移酶", "value": 35, "unit": "U/L"},
+    {"item": "肌酐", "value": 88, "unit": "umol/L"},
+    {"item": "天门冬氨酸氨基转移酶", "value": 30, "unit": "U/L"}
+  ]
+}

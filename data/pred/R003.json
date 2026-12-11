@@ -1,0 +1,8 @@
+{
+  "record_id": "R003",
+  "results": [
+    {"item": "白细胞计数", "value": 6.1, "unit": "10^9/L"},
+    {"item": "血红蛋白", "value": 135, "unit": "g/L"},
+    {"item": "血小板计数", "value": 250, "unit": "10^9/L"}
+  ]
+}
