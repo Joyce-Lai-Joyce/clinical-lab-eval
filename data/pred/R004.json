@@ -1,0 +1,8 @@
+{
+  "record_id": "R004",
+  "results": [
+    {"item": "总胆红素", "value": 18.5, "unit": "umol/L"},
+    {"item": "直接胆红素", "value": 4.2, "unit": "umol/L"},
+    {"item": "白蛋白", "value": 41, "unit": "g/dL"}
+  ]
+}

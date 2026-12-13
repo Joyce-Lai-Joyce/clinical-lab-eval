@@ -1,0 +1,13 @@
+{
+  "record_id": "R004",
+  "patient_id": "P004",
+  "sex": "M",
+  "age": 47,
+  "specimen": "血清",
+  "collected_at": "2026-11-08T10:00",
+  "results": [
+    {"item": "总胆红素", "value": 18.5, "unit": "umol/L", "ref_low": 3.4, "ref_high": 20.5},
+    {"item": "直接胆红素", "value": 4.2, "unit": "umol/L", "ref_low": 0, "ref_high": 6.8},
+    {"item": "白蛋白", "value": 41, "unit": "g/L", "ref_low": 40, "ref_high": 55}
+  ]
+}
