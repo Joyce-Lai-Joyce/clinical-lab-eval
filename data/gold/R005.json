@@ -1,0 +1,13 @@
+{
+  "record_id": "R005",
+  "patient_id": "P003",
+  "sex": "F",
+  "age": 29,
+  "specimen": "血清",
+  "collected_at": "2026-11-06T08:00",
+  "results": [
+    {"item": "白细胞计数", "value": 6.1, "unit": "10^9/L", "ref_low": 3.5, "ref_high": 9.5},
+    {"item": "血红蛋白", "value": 135, "unit": "g/L", "ref_low": 130, "ref_high": 175},
+    {"item": "血小板计数", "value": 250, "unit": "10^9/L", "ref_low": 125, "ref_high": 350}
+  ]
+}

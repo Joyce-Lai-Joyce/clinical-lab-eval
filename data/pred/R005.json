@@ -1,0 +1,8 @@
+{
+  "record_id": "R005",
+  "results": [
+    {"item": "WBC", "value": 6.1, "unit": "10^9/L"},
+    {"item": "血红蛋白", "value": 145, "unit": "g/L"},
+    {"item": "血小板计数", "value": 250, "unit": "10^9/L"}
+  ]
+}
