@@ -58,13 +58,18 @@ if __name__ == "__main__":
     print("SPUR:", int(spur.sum()))
     print("总项目行数:", len(merged), " 有错的行数:", int(has_error.sum()))
 
-    print("\n有错的项目行:")
-    print(
-        merged.loc[
-            has_error,
-            ["record_id", "item_gold", "item_pred", "item_norm", "_merge"],
-        ].to_string(index=False)
-    )
+    detail_cols = [
+        "record_id", "item_gold", "item_pred",
+        "value_gold", "value_pred", "unit_gold", "unit_pred",
+    ]
+    print("\n按错误类型列出的项目行:")
+    for name, mask in [
+        ("VAL", val_wrong), ("UNIT", unit_wrong),
+        ("OMIT", omit), ("SPUR", spur),
+    ]:
+        print(f"\n[{name}] {int(mask.sum())} 行")
+        if mask.any():
+            print(merged.loc[mask, detail_cols].to_string(index=False))
 
     # 把每行 has_error 按 record_id 分组；.any()：组内至少一个 True → True
     record_has_error = has_error.groupby(merged["record_id"]).any()
