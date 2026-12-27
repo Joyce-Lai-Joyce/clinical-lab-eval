@@ -66,5 +66,6 @@ if __name__ == "__main__":
         .to_string(index=False)
     )
 
-    print("\nerror 列的 value_counts（仅作展示，注意复合标签）:")
-    print(merged["error"].value_counts().to_string())
+    # 注意：这里不要用 merged["error"].value_counts() 当四类错误总数。
+    # 一行可能是 "VAL+UNIT"，value_counts() 会把它当成一个独立的字符串类别。
+    # 各类错误的总数用 explore_step5.py 里各自的布尔掩码 .sum() 计算。
