@@ -104,6 +104,65 @@ class EvaluateTests(unittest.TestCase):
         self.assertEqual(norm_unit("10*12/L"), "10^12/L")
         self.assertNotEqual(norm_unit("g/dL"), norm_unit("g/L"))
 
+    def test_context_is_record_level_and_only_notation_is_normalized(self):
+        gold = frame([("T1", "A", 1.0, "U"), ("T2", "B", 2.0, "U")])
+        pred = frame([("T1", "A", 1.0, "U"), ("T2", "B", 2.0, "U")])
+        gold_context = pd.DataFrame(
+            {
+                "record_id": ["T1", "T2"],
+                "patient_id": ["P1", "P2"],
+                "specimen": ["EDTA抗凝全血", "血清"],
+                "collected_at": ["2026-11-10T07:40", "2026-11-11T08:00"],
+            }
+        )
+        pred_context = pd.DataFrame(
+            {
+                "record_id": ["T1", "T2"],
+                "patient_id": ["P9", "p2"],
+                "specimen": ["血清", " 血清 "],
+                # T1 只是同一时间的另写法；T2 多了秒的 :00
+                "collected_at": ["2026-11-10 07:40", "2026-11-11T08:00:00"],
+            }
+        )
+
+        result = evaluate(
+            gold, pred, gold_context=gold_context, pred_context=pred_context
+        )
+        summary = result["summary"]
+
+        self.assertTrue(summary["context_checked"])
+        self.assertEqual(summary["counts"]["CTX"], 1)
+        self.assertEqual(summary["exact_records"], 1)
+        self.assertEqual(summary["error_records"], 1)
+        self.assertEqual(summary["high_error_records"], 1)
+        self.assertEqual(summary["ctx_field_errors"], {
+            "patient_id": 1, "specimen": 1, "collected_at": 0
+        })
+        ctx = result["context_details"].set_index("record_id")
+        self.assertEqual(ctx.loc["T1", "wrong_fields"], "patient_id,specimen")
+        self.assertFalse(ctx.loc["T2", "ctx_error"])
+
+    def test_missing_context_field_counts_as_ctx(self):
+        gold = frame([("T1", "A", 1.0, "U")])
+        pred = frame([("T1", "A", 1.0, "U")])
+        gold_context = pd.DataFrame(
+            {
+                "record_id": ["T1"],
+                "patient_id": ["P1"],
+                "specimen": ["血清"],
+                "collected_at": ["2026-11-10T07:40"],
+            }
+        )
+        pred_context = pd.DataFrame(
+            {"record_id": ["T1"], "patient_id": ["P1"], "specimen": ["血清"]}
+        )
+
+        result = evaluate(
+            gold, pred, gold_context=gold_context, pred_context=pred_context
+        )
+        self.assertEqual(result["summary"]["counts"]["CTX"], 1)
+        self.assertEqual(result["summary"]["exact_records"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

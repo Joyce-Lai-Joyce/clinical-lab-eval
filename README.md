@@ -6,9 +6,9 @@
 
 - 现有 **35 条**虚构记录：R001–R005 是试跑集，**R006–R035 是 30 条主评测集**（血常规 / 生化 / 凝血各 10 条；每类含干净表格与分段格式各 5 条）。
 - 四类规则阶段报告已完成：`REPORT.md`（30/30 天花板结果 + 边界与局限）。
-- `run_eval.py` 已整合为 **v0.5 四类规则**：`VAL`、`UNIT`、`OMIT`、`SPUR`。
+- `run_eval.py` 默认评四类规则：`VAL`、`UNIT`、`OMIT`、`SPUR`；加 `--check-context` 后增加记录级 `CTX`。
 - 已做名称别名归一化、数值容差、单位写法归一化、记录级 exact 汇总。
-- **尚未实现** `MAP`、`CTX`；30 条主评测集已完成第一次四类规则评测（与教学会话同一 `deepseek-flash`，30/30 条全对）。
+- **尚未实现** `MAP`；`CTX` 的评分与提示词已准备好，等待第一次运行。30 条主评测集已完成四类规则阶段评测（与教学会话同一 `deepseek-flash`，30/30 条全对）。
 - 当前 `data/pred/` 是教学用的手写模拟输出。这里的计数只说明评分器能识别已知错误，**不是模型性能**。
 - 2027-01-01 已做首次真实模型试跑：DSH 聊天模式，与教学会话相同的 `deepseek-flash`，无联网搜索；5 条干净文本表格，15/15 个检验项目、5/5 条记录全部一致。这是**同一模型在干净上下文中的简单基线**，不是不同模型对比或完整评测。
 
@@ -26,6 +26,12 @@ python run_eval.py
 python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-dir results/<run_id>
 ```
 
+若这份 pred 带 `patient_id`、`specimen`、`collected_at`，还需评分 `CTX`：
+
+```powershell
+python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-dir results/<run_id> --check-context
+```
+
 运行另一组预测（例如以后某个真实模型的输出），并把结果文件写到指定目录：
 
 ```powershell
@@ -36,6 +42,7 @@ python run_eval.py --pred-dir path/to/model_pred --out-dir results/model_name
 
 - `details.csv`：逐行对齐结果、错误掩码与错误标签；
 - `summary.json`：记录数、字段数、四类计数、exact_records 等汇总。
+- 加 `--check-context` 时还会有 `context_details.csv`（患者/标本/时间逐字段对照）和记录级 `CTX` 计数。
 
 评分器自检：
 
@@ -79,6 +86,15 @@ python -m unittest discover -s tests -v
 - 模型输出中有 87 个项目的名称写法与 gold 不同、14 个单位写法不同，经别名与单位归一化后全部对应；
 - 解释：30 条全部正确的**天花板结果**。按 `EVAL_PROTOCOL.md` v1.0 停止，不继续加难；不能据此声称模型在真实医院报告上可靠。
 
+## CTX 扩展（已准备，待运行）
+
+- 方案：`EVAL_PROTOCOL_CTX.md` v1.0；
+- 提示词：`prompts/extract_eval_set_ctx.txt`（同一批 30 份报告，新增患者编号、标本类型、采集时间要求）；
+- 模型输出每份记录需含：`record_id`、`patient_id`、`specimen`、`collected_at`、`results`；
+- `CTX` 为记录级：任一字段与 gold 不一致记 1 个 CTX；同一条记录三个字段都错也只记 1 个；
+- 单独归一化患者编号大小写/空格、标本空白、时间格式（`YYYY-MM-DD HH:MM` 与 ISO 的 T、`:00` 秒）；不做语义推断；
+- 运行前状态：尚未产生 CTX 结果，不改写已完成的四类阶段报告。
+
 ## 预测 JSON 格式
 
 每个模型输出文件应是一个 `.json`，结构如下：
@@ -92,7 +108,11 @@ python -m unittest discover -s tests -v
 }
 ```
 
-金标准（`data/gold/`）另外含患者信息、标本、采集时间及参考范围；当前四类规则**不评价这些上下文字段**。
+金标准（`data/eval_set/gold/`）另外含患者信息、标本、采集时间及参考范围；四类规则不评价这些上下文字段，`--check-context` 才评价 `CTX`。运行 CTX 版本时，每条 pred 顶层还应包含：
+
+```json
+{"patient_id": "P006", "specimen": "EDTA抗凝全血", "collected_at": "2026-11-10 07:40"}
+```
 
 ## 文件
 
@@ -101,13 +121,14 @@ python -m unittest discover -s tests -v
 - `data/eval_set/`：30 条主评测集（gold、reports、manifest）
 - `aliases.json`：检验项目名称别名表
 - `EVAL_PROTOCOL.md`：评测方案 v1.0（样本、指标、停止规则）
+- `EVAL_PROTOCOL_CTX.md`：CTX 扩展评测方案 v1.0
+- `prompts/extract_eval_set_ctx.txt`：30 条主评测集的 CTX 提示词
 - `REPORT.md`：四类规则阶段评测报告（30 条主评测集结果、边界与局限）
-- `run_eval.py`：评测器 v0.5（四类规则）
+- `run_eval.py`：评测器（默认四类；`--check-context` 加 CTX）
 - `make_eval_set.py`：主评测集生成脚本
 - `explore_step1.py` 至 `explore_step8.py`：构造评测器的教学探索脚本
 - `tests/`：评分器自检
-- `REPORT.md`：阶段评测报告（v0.5 四类规则）；MAP / CTX 结果留给下一版
 
 ## 边界
 
-这还不是完整的项目一 v1.0。四类规则在 30 条主评测集上的阶段报告已完成（`REPORT.md`），但 MAP / CTX、第二模型对比与相应报告仍待完成。
+这还不是完整的项目一 v1.0。四类规则在 30 条主评测集上的阶段报告已完成（`REPORT.md`）；CTX 的评分与提示词已准备好但尚未运行；`MAP`、第二模型对比与相应报告仍待完成。

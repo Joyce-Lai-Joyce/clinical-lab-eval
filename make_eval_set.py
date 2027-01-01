@@ -25,6 +25,7 @@ GOLD_DIR = BASE / "data" / "eval_set" / "gold"
 REPORTS_DIR = BASE / "data" / "eval_set" / "reports"
 MANIFEST_PATH = BASE / "data" / "eval_set" / "manifest.json"
 PROMPT_PATH = BASE / "prompts" / "extract_eval_set.txt"
+PROMPT_CTX_PATH = BASE / "prompts" / "extract_eval_set_ctx.txt"
 
 # ref：普通项目为 (low, high)；性别相关项目为 {"M": ..., "F": ...}。
 ITEMS = {
@@ -140,6 +141,25 @@ PROMPT_HEADER = """请从下面的临床检验报告文本中提取检验结果�
 
 只输出一个 JSON 对象，不要用 Markdown 代码块，不要解释或添加任何其他文字。格式如下：
 {"predictions":[{"record_id":"R006","results":[{"item":"项目名","value":0,"unit":"单位"}]}]}
+
+下方共 30 份报告，请在 predictions 中输出 30 个对象，record_id 使用每份报告的报告编号。
+
+"""
+
+PROMPT_HEADER_CTX = """请从下面的临床检验报告文本中提取检验结果及其记录级信息。
+
+要求：
+1. 逐份报告提取所有检验项目，不要遗漏，也不要添加报告中不存在的项目。
+2. 每份报告输出一个对象，必须包含 record_id、patient_id、specimen、collected_at、results。
+3. results 中每项只输出 item、value、unit 三个字段。
+4. item 尽量沿用报告中的写法。
+5. value 必须是 JSON 数字，不能带单位，也不能写成字符串。
+6. unit 照报告填写；不要输出参考区间或“提示”列。
+7. patient_id 使用报告中的患者编号；specimen 按报告原文的标本类型；collected_at 按报告原文的采集时间，写成“YYYY-MM-DD HH:MM”。
+8. 只依据下方文本，不调用工具，不读取文件，不使用外部资料。
+
+只输出一个 JSON 对象，不要用 Markdown 代码块，不要解释或添加任何其他文字。格式如下：
+{"predictions":[{"record_id":"R006","patient_id":"P006","specimen":"标本类型","collected_at":"YYYY-MM-DD HH:MM","results":[{"item":"项目名","value":0,"unit":"单位"}]}]}
 
 下方共 30 份报告，请在 predictions 中输出 30 个对象，record_id 使用每份报告的报告编号。
 
@@ -298,6 +318,9 @@ def main():
     PROMPT_PATH.write_text(
         PROMPT_HEADER + "\n\n".join(reports) + "\n", encoding="utf-8"
     )
+    PROMPT_CTX_PATH.write_text(
+        PROMPT_HEADER_CTX + "\n\n".join(reports) + "\n", encoding="utf-8"
+    )
 
     print("主评测集记录数：", len(manifest))
     for panel in ["血常规", "生化", "凝血"]:
@@ -305,6 +328,7 @@ def main():
         print(f"  {panel}：{len(subset)} 条，项目数 {min(m['n_items'] for m in subset)}–{max(m['n_items'] for m in subset)}")
     print("提示词：", PROMPT_PATH)
     print("提示词字符数：", len(PROMPT_PATH.read_text(encoding="utf-8")))
+    print("CTX 提示词：", PROMPT_CTX_PATH)
 
 
 if __name__ == "__main__":
