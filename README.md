@@ -5,7 +5,7 @@
 ## 当前状态（2027-01-01）
 
 - 现有 **35 条**虚构记录：R001–R005 是试跑集，**R006–R035 是 30 条主评测集**（血常规 / 生化 / 凝血各 10 条；每类含干净表格与分段格式各 5 条）。
-- 四类规则阶段报告已完成：`REPORT.md`（30/30 天花板结果 + 边界与局限）。
+- 六类规则综合阶段报告已完成：`REPORT.md`（四类首轮、CTX 自动复测、MAP 探索性重评及边界；单模型）。
 - `run_eval.py` 默认评四类规则：`VAL`、`UNIT`、`OMIT`、`SPUR`；加 `--check-context` 后增加记录级 `CTX`。
 - 已做名称别名归一化、数值容差、单位写法归一化、记录级 exact 汇总。
 - 六类错误评定（`VAL / UNIT / OMIT / SPUR / MAP / CTX`）均已实现并用于同一批 30 条输出：六类计数均为 0，30/30 条全对；`MAP` 是后加的保守探索性规则（见下）。
@@ -20,7 +20,7 @@ python run_eval.py
 
 读取 `data/gold/` 和 `data/pred/`，打印四类错误计数与逐行错误清单。
 
-对 30 条主评测集评分（真实输出就绪后）：
+对 30 条主评测集评分：
 
 ```powershell
 python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-dir results/<run_id>
@@ -49,6 +49,7 @@ python run_eval.py --pred-dir path/to/model_pred --out-dir results/model_name
 - `details.csv`：逐行对齐结果、错误掩码与错误标签；
 - `summary.json`：记录数、字段数、四类计数、exact_records 等汇总。
 - 加 `--check-context` 时还会有 `context_details.csv`（患者/标本/时间逐字段对照）和记录级 `CTX` 计数。
+- 加 `--detect-map` 时还会有 `map_details.csv`（被重分类的未配对项对照）；开启上下文与 MAP 时 `summary.json` 含六类计数。
 
 评分器自检：
 
@@ -141,12 +142,12 @@ python -m unittest discover -s tests -v
 - `EVAL_PROTOCOL_CTX.md`：CTX 扩展评测方案 v1.0
 - `EVAL_PROTOCOL_MAP.md`：MAP 保守判定规则 v1.0
 - `prompts/extract_eval_set_ctx.txt`：30 条主评测集的 CTX 提示词
-- `REPORT.md`：四类规则阶段评测报告（30 条主评测集结果、边界与局限）
-- `run_eval.py`：评测器（默认四类；`--check-context` 加 CTX）
+- `REPORT.md`：六类规则综合阶段报告（单模型；保留四类首轮、CTX 自动复测与 MAP 后验重评）
+- `run_eval.py`：评测器（默认四类；`--check-context` 加 CTX；`--detect-map` 加保守 MAP）
 - `make_eval_set.py`：主评测集生成脚本
 - `explore_step1.py` 至 `explore_step8.py`：构造评测器的教学探索脚本
 - `tests/`：评分器自检
 
 ## 边界
 
-这还不是完整的项目一 v1.0。六类评定在 30 条主评测集上均已跑通且全对，但 `MAP` 规则是后加的保守规则，`REPORT.md` 仍是四类阶段的报告；合并六类结果、第二模型对比与最终报告的边界声明仍待完成。
+这还不是完整的项目一 v1.0。六类综合阶段报告已完成，但目标模型只有 `deepseek-flash` 一个；`MAP` 是后加的保守探索规则且本轮无候选；第二模型对比、异常 flag 校验与最终交付发布仍待完成。当前结果不宣称临床可用。
