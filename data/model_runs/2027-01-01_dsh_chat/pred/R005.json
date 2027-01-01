@@ -1,0 +1,20 @@
+{
+  "record_id": "R005",
+  "results": [
+    {
+      "item": "白细胞计数",
+      "value": 6.1,
+      "unit": "10^9/L"
+    },
+    {
+      "item": "HGB",
+      "value": 135,
+      "unit": "g/L"
+    },
+    {
+      "item": "PLT",
+      "value": 250,
+      "unit": "10*9/L"
+    }
+  ]
+}

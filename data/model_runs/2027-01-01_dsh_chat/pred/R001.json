@@ -1,0 +1,20 @@
+{
+  "record_id": "R001",
+  "results": [
+    {
+      "item": "WBC",
+      "value": 12.3,
+      "unit": "×10⁹/L"
+    },
+    {
+      "item": "Hb",
+      "value": 98,
+      "unit": "g/L"
+    },
+    {
+      "item": "PLT",
+      "value": 210,
+      "unit": "×10⁹/L"
+    }
+  ]
+}

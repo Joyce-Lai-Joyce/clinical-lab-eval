@@ -1,0 +1,20 @@
+{
+  "record_id": "R004",
+  "results": [
+    {
+      "item": "TBIL",
+      "value": 18.5,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "DBIL",
+      "value": 4.2,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "ALB",
+      "value": 41,
+      "unit": "g/L"
+    }
+  ]
+}

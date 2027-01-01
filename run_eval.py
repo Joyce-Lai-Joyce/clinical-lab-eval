@@ -191,7 +191,10 @@ def print_summary(result):
         [c for c in cols if c in details.columns],
     ].sort_values(["record_id", "item_norm"])
     print(wrong_rows.to_string(index=False) if len(wrong_rows) else "（无）")
-    print("\n边界：MAP / CTX 尚未实现；当前 pred 是手写模拟，不代表真实模型。")
+    print(
+        "\n边界：MAP / CTX 尚未实现。结果要结合 pred 来源解释；"
+        "手写模拟或小样本基线不等于真实模型的整体性能。"
+    )
 
 
 def main(argv=None):

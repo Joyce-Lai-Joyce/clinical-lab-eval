@@ -1,0 +1,15 @@
+{
+  "records": 5,
+  "gold_fields": 15,
+  "pred_fields": 15,
+  "aligned_rows": 15,
+  "error_rows": 0,
+  "error_records": 0,
+  "exact_records": 5,
+  "counts": {
+    "VAL": 0,
+    "UNIT": 0,
+    "OMIT": 0,
+    "SPUR": 0
+  }
+}

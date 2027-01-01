@@ -1,0 +1,20 @@
+{
+  "record_id": "R002",
+  "results": [
+    {
+      "item": "ALT",
+      "value": 35,
+      "unit": "U/L"
+    },
+    {
+      "item": "Cr",
+      "value": 88,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "K",
+      "value": 4.2,
+      "unit": "mmol/L"
+    }
+  ]
+}

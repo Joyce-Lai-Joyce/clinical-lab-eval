@@ -1,0 +1,13 @@
+{
+  "run_id": "2027-01-01_dsh_chat",
+  "recorded_at": "2027-01-01T21:46:18+08:00",
+  "interface": "DeepSeek Harness",
+  "mode": "聊天模式",
+  "underlying_model": null,
+  "web_search_used": null,
+  "source": "学员将模型最终回答原样粘贴回教学会话",
+  "prompt": "prompts/extract_all_reports.txt",
+  "prompt_sha256": "84f70d017fb004ad95f99df59530ccad8e00b35c0ea435cb2034f19b8dc057a5",
+  "raw_answer": "raw_answer.txt",
+  "notes": "模型标识与是否联网搜索未记录，待学员确认；不得把本条记录补成未经确认的信息。"
+}
