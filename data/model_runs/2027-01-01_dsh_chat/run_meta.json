@@ -3,11 +3,11 @@
   "recorded_at": "2027-01-01T21:46:18+08:00",
   "interface": "DeepSeek Harness",
   "mode": "聊天模式",
-  "underlying_model": null,
-  "web_search_used": null,
+  "underlying_model": "deepseek-flash",
+  "web_search_used": false,
   "source": "学员将模型最终回答原样粘贴回教学会话",
   "prompt": "prompts/extract_all_reports.txt",
   "prompt_sha256": "84f70d017fb004ad95f99df59530ccad8e00b35c0ea435cb2034f19b8dc057a5",
   "raw_answer": "raw_answer.txt",
-  "notes": "模型标识与是否联网搜索未记录，待学员确认；不得把本条记录补成未经确认的信息。"
+  "notes": "学员确认：新会话使用与教学会话相同的模型（deepseek-flash），且没有联网搜索。模型的具体版本号/快照未记录；该次为同一模型在干净上下文中的独立运行，不是不同模型对比。"
 }
