@@ -1,0 +1,38 @@
+{
+  "record_id": "R022",
+  "patient_id": "P022",
+  "specimen": "血清",
+  "collected_at": "2026-11-26 10:20",
+  "results": [
+    {
+      "item": "丙氨酸氨基转移酶",
+      "value": 96,
+      "unit": "U/L"
+    },
+    {
+      "item": "天门冬氨酸氨基转移酶",
+      "value": 64,
+      "unit": "U/L"
+    },
+    {
+      "item": "总胆红素",
+      "value": 18.9,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "直接胆红素",
+      "value": 4,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "白蛋白",
+      "value": 44,
+      "unit": "g/L"
+    },
+    {
+      "item": "葡萄糖",
+      "value": 6.8,
+      "unit": "mmol/L"
+    }
+  ]
+}

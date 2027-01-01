@@ -1,0 +1,23 @@
+{
+  "records": 30,
+  "gold_fields": 169,
+  "pred_fields": 169,
+  "aligned_rows": 169,
+  "error_rows": 0,
+  "error_records": 0,
+  "high_error_records": 0,
+  "exact_records": 30,
+  "context_checked": true,
+  "ctx_field_errors": {
+    "patient_id": 0,
+    "specimen": 0,
+    "collected_at": 0
+  },
+  "counts": {
+    "VAL": 0,
+    "UNIT": 0,
+    "OMIT": 0,
+    "SPUR": 0,
+    "CTX": 0
+  }
+}

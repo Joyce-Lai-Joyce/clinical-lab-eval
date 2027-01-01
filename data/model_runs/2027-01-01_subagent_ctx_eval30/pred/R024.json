@@ -1,0 +1,33 @@
+{
+  "record_id": "R024",
+  "patient_id": "P024",
+  "specimen": "血清",
+  "collected_at": "2026-11-28 07:40",
+  "results": [
+    {
+      "item": "肌酐",
+      "value": 142,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "尿素",
+      "value": 10.4,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "血钾",
+      "value": 6.1,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "血钠",
+      "value": 134,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "血氯",
+      "value": 101,
+      "unit": "mmol/L"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "record_id": "R018",
+  "patient_id": "P018",
+  "specimen": "血清",
+  "collected_at": "2026-11-22 07:40",
+  "results": [
+    {
+      "item": "ALT",
+      "value": 42,
+      "unit": "U/L"
+    },
+    {
+      "item": "AST",
+      "value": 38,
+      "unit": "U/L"
+    },
+    {
+      "item": "TBIL",
+      "value": 48.2,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "DBIL",
+      "value": 28.6,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "ALB",
+      "value": 38,
+      "unit": "g/L"
+    }
+  ]
+}

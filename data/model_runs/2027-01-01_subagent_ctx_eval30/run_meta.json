@@ -1,0 +1,23 @@
+{
+  "run_id": "2027-01-01_subagent_ctx_eval30",
+  "recorded_at": "2027-01-01T22:23:27+08:00",
+  "execution": "independent subagent, automated by teacher",
+  "interface": "DeepSeek Harness",
+  "agent_preset": "standard",
+  "provider": "deepseek-account",
+  "underlying_model": "deepseek-flash",
+  "model_version": null,
+  "reasoning_effort": "high",
+  "web_search_available": true,
+  "web_search_used": false,
+  "tool_calls": ["read"],
+  "tool_call_count": 1,
+  "input_delivery": "读取 model_run_ctx/PROMPT.txt（干净工作区，只有提示词）",
+  "session_id": "ff2764c3-d307-4478-91c3-31ee66d06aa8",
+  "source": "从独立子代理会话记录中提取最终 assistant 文本，未手工改写",
+  "prompt": "prompts/extract_eval_set_ctx.txt",
+  "prompt_sha256": "2540f539b3d3e5806c3fdea75b5be98051910125d3272b2f982737873f3666ce",
+  "gold_dir": "data/eval_set/gold",
+  "raw_answer": "raw_answer.txt",
+  "notes": "为免学员反复复制，教师以独立子代理自动执行；不是上一轮的 DSH 聊天模式，而是 standard preset + 一次 clean PROMPT.txt 文件读取。会话记录只有 1 次 read 工具调用，无其他工具或联网。结果作为自动化复测记录，不作严格同条件对照。"
+}

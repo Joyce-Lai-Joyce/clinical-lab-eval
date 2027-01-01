@@ -1,0 +1,33 @@
+{
+  "record_id": "R009",
+  "patient_id": "P009",
+  "specimen": "EDTA抗凝全血",
+  "collected_at": "2026-11-13 09:15",
+  "results": [
+    {
+      "item": "WBC",
+      "value": 6.9,
+      "unit": "×10⁹/L"
+    },
+    {
+      "item": "HGB",
+      "value": 127,
+      "unit": "g/L"
+    },
+    {
+      "item": "PLT",
+      "value": 58,
+      "unit": "×10⁹/L"
+    },
+    {
+      "item": "MCV",
+      "value": 89,
+      "unit": "fL"
+    },
+    {
+      "item": "MCHC",
+      "value": 337,
+      "unit": "g/L"
+    }
+  ]
+}

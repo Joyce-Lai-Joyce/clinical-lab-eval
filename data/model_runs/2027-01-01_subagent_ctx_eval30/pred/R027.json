@@ -1,0 +1,33 @@
+{
+  "record_id": "R027",
+  "patient_id": "P027",
+  "specimen": "枸橼酸钠抗凝血浆",
+  "collected_at": "2026-12-01 09:15",
+  "results": [
+    {
+      "item": "PT",
+      "value": 18.6,
+      "unit": "s"
+    },
+    {
+      "item": "APTT",
+      "value": 38.2,
+      "unit": "s"
+    },
+    {
+      "item": "FIB",
+      "value": 3,
+      "unit": "g/L"
+    },
+    {
+      "item": "TT",
+      "value": 17,
+      "unit": "s"
+    },
+    {
+      "item": "D-Dimer",
+      "value": 0.32,
+      "unit": "mg/L FEU"
+    }
+  ]
+}

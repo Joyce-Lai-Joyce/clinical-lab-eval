@@ -1,0 +1,33 @@
+{
+  "record_id": "R031",
+  "patient_id": "P031",
+  "specimen": "枸橼酸钠抗凝血浆",
+  "collected_at": "2026-12-05 08:05",
+  "results": [
+    {
+      "item": "凝血酶原时间",
+      "value": 11.6,
+      "unit": "s"
+    },
+    {
+      "item": "活化部分凝血活酶时间",
+      "value": 29.2,
+      "unit": "s"
+    },
+    {
+      "item": "纤维蛋白原",
+      "value": 2.6,
+      "unit": "g/L"
+    },
+    {
+      "item": "凝血酶时间",
+      "value": 15.9,
+      "unit": "s"
+    },
+    {
+      "item": "D-二聚体",
+      "value": 0.15,
+      "unit": "mg/L FEU"
+    }
+  ]
+}

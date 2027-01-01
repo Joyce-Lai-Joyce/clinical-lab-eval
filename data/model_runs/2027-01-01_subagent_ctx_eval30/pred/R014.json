@@ -1,0 +1,33 @@
+{
+  "record_id": "R014",
+  "patient_id": "P014",
+  "specimen": "EDTA抗凝全血",
+  "collected_at": "2026-11-18 08:30",
+  "results": [
+    {
+      "item": "白细胞计数",
+      "value": 8.2,
+      "unit": "10^9/L"
+    },
+    {
+      "item": "红细胞计数",
+      "value": 4.65,
+      "unit": "10^12/L"
+    },
+    {
+      "item": "血红蛋白",
+      "value": 143,
+      "unit": "g/L"
+    },
+    {
+      "item": "血细胞比容",
+      "value": 0.43,
+      "unit": "L/L"
+    },
+    {
+      "item": "血小板计数",
+      "value": 526,
+      "unit": "10^9/L"
+    }
+  ]
+}
