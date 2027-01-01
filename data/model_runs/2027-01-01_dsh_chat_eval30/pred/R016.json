@@ -1,0 +1,30 @@
+{
+  "record_id": "R016",
+  "results": [
+    {
+      "item": "ALT",
+      "value": 24,
+      "unit": "U/L"
+    },
+    {
+      "item": "AST",
+      "value": 21,
+      "unit": "U/L"
+    },
+    {
+      "item": "TBIL",
+      "value": 12.6,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "DBIL",
+      "value": 3.1,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "ALB",
+      "value": 46,
+      "unit": "g/L"
+    }
+  ]
+}

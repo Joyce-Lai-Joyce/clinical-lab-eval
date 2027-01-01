@@ -1,0 +1,30 @@
+{
+  "record_id": "R025",
+  "results": [
+    {
+      "item": "血钾",
+      "value": 3,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "血钠",
+      "value": 139,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "血氯",
+      "value": 101,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "葡萄糖",
+      "value": 5.1,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "肌酐",
+      "value": 58,
+      "unit": "μmol/L"
+    }
+  ]
+}

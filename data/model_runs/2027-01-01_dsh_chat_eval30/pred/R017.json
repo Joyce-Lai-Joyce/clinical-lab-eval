@@ -1,0 +1,35 @@
+{
+  "record_id": "R017",
+  "results": [
+    {
+      "item": "ALT",
+      "value": 128,
+      "unit": "U/L"
+    },
+    {
+      "item": "AST",
+      "value": 94,
+      "unit": "U/L"
+    },
+    {
+      "item": "TBIL",
+      "value": 26.4,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "DBIL",
+      "value": 9.2,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "ALB",
+      "value": 39,
+      "unit": "g/L"
+    },
+    {
+      "item": "GLU",
+      "value": 5.8,
+      "unit": "mmol/L"
+    }
+  ]
+}

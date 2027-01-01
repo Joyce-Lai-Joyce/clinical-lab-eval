@@ -1,0 +1,35 @@
+{
+  "record_id": "R020",
+  "results": [
+    {
+      "item": "Cr",
+      "value": 186,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "Urea",
+      "value": 12.8,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "K",
+      "value": 5.8,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "Na",
+      "value": 135,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "Cl",
+      "value": 97,
+      "unit": "mmol/L"
+    },
+    {
+      "item": "GLU",
+      "value": 5.6,
+      "unit": "mmol/L"
+    }
+  ]
+}

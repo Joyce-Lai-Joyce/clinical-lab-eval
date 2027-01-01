@@ -1,0 +1,30 @@
+{
+  "record_id": "R021",
+  "results": [
+    {
+      "item": "丙氨酸氨基转移酶",
+      "value": 18,
+      "unit": "U/L"
+    },
+    {
+      "item": "天门冬氨酸氨基转移酶",
+      "value": 20,
+      "unit": "U/L"
+    },
+    {
+      "item": "总胆红素",
+      "value": 10.2,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "直接胆红素",
+      "value": 2.8,
+      "unit": "μmol/L"
+    },
+    {
+      "item": "白蛋白",
+      "value": 43,
+      "unit": "g/L"
+    }
+  ]
+}

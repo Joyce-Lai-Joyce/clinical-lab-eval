@@ -1,0 +1,21 @@
+{
+  "run_id": "2027-01-01_dsh_chat_eval30",
+  "recorded_at": "2027-01-01T22:07:13+08:00",
+  "interface": "DeepSeek Harness",
+  "mode": "聊天模式",
+  "agent_preset": "chat",
+  "provider": "deepseek-account",
+  "underlying_model": "deepseek-flash",
+  "model_version": null,
+  "reasoning_effort": "high",
+  "web_search_available": true,
+  "web_search_used": false,
+  "tool_call_events": 0,
+  "session_id": "session-0f2871a1-1a8b-4694-a3ca-8dc72859cecc",
+  "source": "从干净工作区 model_run_eval 的 DSH 会话记录中提取最终 assistant 文本，未手工改写",
+  "prompt": "prompts/extract_eval_set.txt",
+  "prompt_sha256": "bcd6b20da80aef24ed147c946b7b59378cb01132995b68713531aea21167a76c",
+  "gold_dir": "data/eval_set/gold",
+  "raw_answer": "raw_answer.txt",
+  "notes": "会话：聊天模式；最终 turn 状态 completed。记录中没有工具调用事件。模型具体版本号不可见。"
+}

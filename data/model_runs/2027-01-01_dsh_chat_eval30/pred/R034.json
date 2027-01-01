@@ -1,0 +1,30 @@
+{
+  "record_id": "R034",
+  "results": [
+    {
+      "item": "凝血酶原时间",
+      "value": 12.6,
+      "unit": "s"
+    },
+    {
+      "item": "活化部分凝血活酶时间",
+      "value": 33.7,
+      "unit": "s"
+    },
+    {
+      "item": "纤维蛋白原",
+      "value": 3.4,
+      "unit": "g/L"
+    },
+    {
+      "item": "凝血酶时间",
+      "value": 17.8,
+      "unit": "s"
+    },
+    {
+      "item": "D-二聚体",
+      "value": 0.41,
+      "unit": "mg/L FEU"
+    }
+  ]
+}

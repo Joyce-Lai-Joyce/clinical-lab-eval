@@ -1,0 +1,45 @@
+{
+  "record_id": "R010",
+  "results": [
+    {
+      "item": "WBC",
+      "value": 4.2,
+      "unit": "×10⁹/L"
+    },
+    {
+      "item": "RBC",
+      "value": 3.24,
+      "unit": "×10¹²/L"
+    },
+    {
+      "item": "HGB",
+      "value": 112,
+      "unit": "g/L"
+    },
+    {
+      "item": "HCT",
+      "value": 0.35,
+      "unit": "L/L"
+    },
+    {
+      "item": "MCV",
+      "value": 108,
+      "unit": "fL"
+    },
+    {
+      "item": "MCH",
+      "value": 34.6,
+      "unit": "pg"
+    },
+    {
+      "item": "MCHC",
+      "value": 320,
+      "unit": "g/L"
+    },
+    {
+      "item": "PLT",
+      "value": 132,
+      "unit": "×10⁹/L"
+    }
+  ]
+}

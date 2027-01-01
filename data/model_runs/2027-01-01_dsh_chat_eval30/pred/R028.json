@@ -1,0 +1,30 @@
+{
+  "record_id": "R028",
+  "results": [
+    {
+      "item": "PT",
+      "value": 16.2,
+      "unit": "s"
+    },
+    {
+      "item": "APTT",
+      "value": 44.5,
+      "unit": "s"
+    },
+    {
+      "item": "FIB",
+      "value": 1.4,
+      "unit": "g/L"
+    },
+    {
+      "item": "TT",
+      "value": 22.9,
+      "unit": "s"
+    },
+    {
+      "item": "D-Dimer",
+      "value": 3.8,
+      "unit": "mg/L FEU"
+    }
+  ]
+}
