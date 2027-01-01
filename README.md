@@ -2,7 +2,9 @@
 
 面向临床检验结果抽取的评测包：虚构检验报告 + 金标准 JSON + 自动比对 + 评测报告。
 
-## 当前状态（2027-01-01）
+**版本：v1.0（单模型核心版，2027-01-01）**
+
+## 当前状态
 
 - 现有 **35 条**虚构记录：R001–R005 是试跑集，**R006–R035 是 30 条主评测集**（血常规 / 生化 / 凝血各 10 条；每类含干净表格与分段格式各 5 条）。
 - 六类规则综合阶段报告已完成：`REPORT.md`（四类首轮、CTX 自动复测、MAP 探索性重评及边界；单模型）。
@@ -13,6 +15,14 @@
 - 2027-01-01 已做首次真实模型试跑：DSH 聊天模式，与教学会话相同的 `deepseek-flash`，无联网搜索；5 条干净文本表格，15/15 个检验项目、5/5 条记录全部一致。这是**同一模型在干净上下文中的简单基线**，不是不同模型对比或完整评测。
 
 ## 运行
+
+测试环境为 Python 3.12.10、pandas 3.1.2。新环境先安装依赖：
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+从仓库根目录运行评分器：
 
 ```powershell
 python run_eval.py
@@ -56,6 +66,8 @@ python run_eval.py --pred-dir path/to/model_pred --out-dir results/model_name
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+`run_eval.py` 只读取已保存的 JSON，不会调用任何模型。
 
 ## 试跑集（5 条）
 
@@ -113,6 +125,27 @@ python -m unittest discover -s tests -v
 - 该规则是在看到本轮全对结果之后追加的，属于探索性补充分类，不是预注册的主结果，不能把 `MAP=0` 当作已证明模型不会映射错；
 - 六类汇总：`data/model_runs/2027-01-01_subagent_ctx_eval30/score_summary_six_class.json`。
 
+## 如何新增一条记录
+
+主评测集 R006–R035 已冻结，已有结果不能通过修改这 30 条来“补样本”。新增记录应放在独立目录，作为扩展集评测：
+
+1. 新建 `data/extensions/gold/R036.json`，结构参照 `data/eval_set/gold/R006.json`。必须有唯一的 `record_id`、`patient_id`，并包含 `specimen`、`collected_at` 与 `results`；`value` 必须是 JSON 数字，`ref_low < ref_high`。
+2. 新建 `data/extensions/reports/R036.txt`，写清患者编号、标本类型、采集时间和每个项目的数值、单位、参考区间。报告应与 gold 对应，且不写评分标签或 gold 字段名。
+3. 把新报告加入新版本的提示词，要求输出与评分器一致的 `predictions` 结构；不要改动旧的 30 条提示词。输出格式见下一节。
+4. 在原样保存的模型回答旁建立 `data/extensions/pred/R036.json`（或保存整次回答后用 `python import_model_run.py <run_dir>` 拆分）。不要替模型改正结果。
+5. 若新记录引入新项目名称，先在 `aliases.json` 中把缩写或别名映射到标准中文名；未登记的未知项目会按规则成为 `SPUR`，不要为了让模型“全对”而临时加别名。
+6. 对新目录单独评分：
+
+```powershell
+python run_eval.py `
+  --gold-dir data/extensions/gold `
+  --pred-dir data/extensions/pred `
+  --out-dir results/extensions `
+  --check-context --detect-map
+```
+
+扩展集不并入当前 `REPORT.md` 的主结果；若样本、提示词或判定规则变化，应另记版本与运行条件。
+
 ## 预测 JSON 格式
 
 每个模型输出文件应是一个 `.json`，结构如下：
@@ -137,7 +170,9 @@ python -m unittest discover -s tests -v
 - `data/gold/`：金标准
 - `data/pred/`：当前用于验证评分器的手写模拟输出
 - `data/eval_set/`：30 条主评测集（gold、reports、manifest）
+- `data/model_runs/`：两次真实模型运行的原始回答、pred 与评分汇总
 - `aliases.json`：检验项目名称别名表
+- `requirements.txt`：运行评分器所需依赖
 - `EVAL_PROTOCOL.md`：评测方案 v1.0（样本、指标、停止规则）
 - `EVAL_PROTOCOL_CTX.md`：CTX 扩展评测方案 v1.0
 - `EVAL_PROTOCOL_MAP.md`：MAP 保守判定规则 v1.0
@@ -148,6 +183,6 @@ python -m unittest discover -s tests -v
 - `explore_step1.py` 至 `explore_step8.py`：构造评测器的教学探索脚本
 - `tests/`：评分器自检
 
-## 边界
+## 版本边界
 
-这还不是完整的项目一 v1.0。六类综合阶段报告已完成，但目标模型只有 `deepseek-flash` 一个；`MAP` 是后加的保守探索规则且本轮无候选。第二模型是**可选的外部效度扩展**，当前没有独立的第二模型通道，不为它另行购买服务或安装模型，也不阻塞当前阶段收口；异常 flag 校验与最终交付发布仍未完成。当前结果不宣称临床可用。
+这是 **v1.0 单模型核心版**：30 条主评测集、六类评分器、可复现的单模型报告与扩展说明均已交付。目标模型只有 `deepseek-flash` 一个，第二模型已按学员决定取消，不再排期；`MAP` 是后加探索规则且本轮无候选。异常 flag、F1、真实 OCR / PDF、临床专家复核不在本版范围，初始规格中未达到的项目在 `REPORT.md` 第 8 节逐条列明。当前结果不宣称临床可用。
