@@ -1,4 +1,4 @@
-"""run_eval.py — 临床检验抽取评测器（四类规则；可选记录级 CTX）
+"""run_eval.py — 临床检验抽取评测器（默认四类；可选 MAP 与记录级 CTX）
 
 用法：
     python run_eval.py
@@ -7,13 +7,17 @@
     python run_eval.py --gold-dir data/eval_set/gold \
         --pred-dir path/to/pred --out-dir results/name --check-context
 
+    python run_eval.py --gold-dir data/eval_set/gold \
+        --pred-dir path/to/pred --out-dir results/name --check-context --detect-map
+
 这一版把 explore_step1~8 验证过的规则整合起来：
     读取 JSON → 拍平成表 → 名称归一化 → 按 record_id + item_norm 对齐
     → 数值容差 / 单位写法归一化 → VAL / UNIT / OMIT / SPUR → 行标签 → 记录级 exact。
 
 注意（说清楚边界）：
-    1. 默认只评 VAL / UNIT / OMIT / SPUR；加 --check-context 后增加记录级 CTX。
-       MAP（名称映射错）仍未实现；CTX 只在记录两边都存在时检查。
+    1. 默认只评 VAL / UNIT / OMIT / SPUR；--check-context 增加记录级 CTX；
+       --detect-map 从未配对的 OMIT/SPUR 中按唯一的值+单位匹配保守重分类 MAP。
+       MAP 是探索性的保守规则，不重判已配上的项目。
     2. 结果要结合 pred 来源解释。data/pred 是教学用手写模拟，不是真实模型性能；
        小样本模型输出也不能外推真实临床可靠性。
     3. 四类错误总数由各自布尔掩码求和；error 列只是逐行展示，复合错误
@@ -103,6 +107,8 @@ def tolerance_of(gold_value):
 
 def classify_row(row):
     """把一行对齐结果变成可读状态标签。四类总数不从这个标签统计。"""
+    if row.get("map_gold", False) or row.get("map_pred", False):
+        return "MAP"
     if row["_merge"] == "left_only":
         return "OMIT"
     if row["_merge"] == "right_only":
@@ -203,8 +209,66 @@ def compare_contexts(gold_context, pred_context):
     return merged
 
 
-def evaluate(gold, pred, aliases=None, gold_context=None, pred_context=None):
-    """对拍平表做四类比对；若给上下文，再检查记录级 CTX。"""
+def find_map_pairs(merged, omit, spur, known_items):
+    """在未配对项中寻找唯一的值+单位匹配，返回 (gold_index, pred_index) 列表。"""
+    pairs = []
+    for _, indices in merged.groupby("record_id").groups.items():
+        left = [i for i in indices if omit.loc[i]]
+        right = [i for i in indices if spur.loc[i]]
+        edges = []
+        for pred_idx in right:
+            pred_name = merged.at[pred_idx, "item_norm"]
+            if pred_name not in known_items:
+                continue
+            for gold_idx in left:
+                if merged.at[gold_idx, "item_norm"] == pred_name:
+                    continue
+                if (
+                    merged.at[gold_idx, "unit_gold_norm"]
+                    != merged.at[pred_idx, "unit_pred_norm"]
+                ):
+                    continue
+                gold_value = merged.at[gold_idx, "value_gold"]
+                pred_value = merged.at[pred_idx, "value_pred"]
+                if pd.isna(gold_value) or pd.isna(pred_value):
+                    continue
+                if abs(gold_value - pred_value) <= tolerance_of(gold_value):
+                    edges.append((gold_idx, pred_idx))
+
+        while edges:
+            gold_counts = {}
+            pred_counts = {}
+            for gold_idx, pred_idx in edges:
+                gold_counts[gold_idx] = gold_counts.get(gold_idx, 0) + 1
+                pred_counts[pred_idx] = pred_counts.get(pred_idx, 0) + 1
+            unique = [
+                (gold_idx, pred_idx)
+                for gold_idx, pred_idx in edges
+                if gold_counts[gold_idx] == 1 and pred_counts[pred_idx] == 1
+            ]
+            if not unique:
+                break
+            pairs.extend(unique)
+            used_gold = {gold_idx for gold_idx, _ in unique}
+            used_pred = {pred_idx for _, pred_idx in unique}
+            edges = [
+                (gold_idx, pred_idx)
+                for gold_idx, pred_idx in edges
+                if gold_idx not in used_gold and pred_idx not in used_pred
+            ]
+    return pairs
+
+
+def evaluate(
+    gold,
+    pred,
+    aliases=None,
+    gold_context=None,
+    pred_context=None,
+    detect_map=False,
+    known_items=None,
+):
+    """对拍平表做四类比对；可选 MAP 与记录级 CTX。"""
     aliases = aliases or {}
     gold = add_item_norm(gold, aliases)
     pred = add_item_norm(pred, aliases)
@@ -233,7 +297,39 @@ def evaluate(gold, pred, aliases=None, gold_context=None, pred_context=None):
     merged["val_wrong"] = val_wrong
     merged["unit_wrong"] = unit_wrong
 
-    has_error = val_wrong | unit_wrong | omit | spur
+    # MAP：只从未配对的 OMIT / SPUR 中保守重分类；两边项目名已配上的不重分类。
+    map_pairs = []
+    map_gold = pd.Series(False, index=merged.index)
+    map_pred = pd.Series(False, index=merged.index)
+    map_details = None
+    if detect_map:
+        if known_items is None:
+            known_items = set(gold["item_norm"]) | set(aliases.values())
+        map_pairs = find_map_pairs(merged, omit, spur, set(known_items))
+        for gold_idx, pred_idx in map_pairs:
+            map_gold.at[gold_idx] = True
+            map_pred.at[pred_idx] = True
+        omit = omit & ~map_gold
+        spur = spur & ~map_pred
+        if map_pairs:
+            map_details = pd.DataFrame(
+                [
+                    {
+                        "record_id": merged.at[gold_idx, "record_id"],
+                        "gold_item": merged.at[gold_idx, "item_norm"],
+                        "pred_item": merged.at[pred_idx, "item_norm"],
+                        "gold_value": merged.at[gold_idx, "value_gold"],
+                        "pred_value": merged.at[pred_idx, "value_pred"],
+                        "gold_unit": merged.at[gold_idx, "unit_gold"],
+                        "pred_unit": merged.at[pred_idx, "unit_pred"],
+                    }
+                    for gold_idx, pred_idx in map_pairs
+                ]
+            )
+
+    merged["map_gold"] = map_gold
+    merged["map_pred"] = map_pred
+    has_error = val_wrong | unit_wrong | omit | spur | map_gold | map_pred
     merged["has_error"] = has_error
     merged["error"] = merged.apply(classify_row, axis=1)
 
@@ -243,6 +339,8 @@ def evaluate(gold, pred, aliases=None, gold_context=None, pred_context=None):
         "OMIT": int(omit.sum()),
         "SPUR": int(spur.sum()),
     }
+    if detect_map:
+        counts["MAP"] = int(len(map_pairs))
 
     record_has_error = has_error.groupby(merged["record_id"]).any()
     high_error = val_wrong | unit_wrong | spur
@@ -283,6 +381,7 @@ def evaluate(gold, pred, aliases=None, gold_context=None, pred_context=None):
         "high_error_records": high_error_records,
         "exact_records": exact_records,
         "context_checked": context_checked,
+        "map_checked": bool(detect_map),
         "ctx_field_errors": ctx_field_errors,
         "counts": counts,
     }
@@ -290,6 +389,7 @@ def evaluate(gold, pred, aliases=None, gold_context=None, pred_context=None):
         "summary": summary,
         "details": merged,
         "context_details": context_details,
+        "map_details": map_details,
     }
 
 
@@ -298,10 +398,12 @@ def print_summary(result):
     details = result["details"]
     counts = summary["counts"]
 
-    if summary["context_checked"]:
-        print("项目一评测器（本版：五类规则 VAL / UNIT / OMIT / SPUR / CTX）")
-    else:
-        print("项目一评测器（本版：四类规则 VAL / UNIT / OMIT / SPUR）")
+    active_labels = ["VAL", "UNIT", "OMIT", "SPUR"]
+    if "MAP" in counts:
+        active_labels.append("MAP")
+    if "CTX" in counts:
+        active_labels.append("CTX")
+    print(f"项目一评测器（本版：{len(active_labels)} 类规则：{' / '.join(active_labels)}）")
     print(
         f"记录 {summary['records']} 条；"
         f"gold 项目 {summary['gold_fields']} 个；"
@@ -313,6 +415,8 @@ def print_summary(result):
     )
     if "CTX" in counts:
         error_line += f"  CTX={counts['CTX']}"
+    if "MAP" in counts:
+        error_line += f"  MAP={counts['MAP']}"
     print(error_line)
     print(
         f"有错项目行 {summary['error_rows']} / {summary['aligned_rows']}；"
@@ -344,13 +448,20 @@ def print_summary(result):
         wrong_ctx = ctx.loc[ctx["ctx_error"], ctx_cols]
         print(wrong_ctx.to_string(index=False) if len(wrong_ctx) else "（无）")
         print("CTX 口径：记录级，一条记录患者/标本/时间任一不一致记 1 个 CTX。")
-        print(
-            "\n边界：MAP 尚未实现；结果要结合 pred 来源解释；"
-            "手写模拟或小样本基线不等于真实模型的整体性能。"
-        )
-    else:
-        print("\n边界：本轮未开启上下文检查（--check-context）；MAP / CTX 未评价。")
-        print("结果要结合 pred 来源解释；手写模拟或小样本基线不等于真实模型的整体性能。")
+
+    if result["map_details"] is not None:
+        print("\n被重分类为 MAP 的未配对项目：")
+        print(result["map_details"].to_string(index=False))
+        print("MAP 口径：只从 OMIT / SPUR 中唯一的值+单位匹配重分类；不在已配上的项目间重判。")
+
+    unchecked = []
+    if not summary["context_checked"]:
+        unchecked.append("CTX（--check-context）")
+    if not summary["map_checked"]:
+        unchecked.append("MAP（--detect-map）")
+    if unchecked:
+        print("\n本轮未评价：" + "、".join(unchecked) + "。")
+    print("边界：结果要结合 pred 来源解释；手写模拟或小样本基线不等于真实模型的整体性能。")
 
 
 def main(argv=None):
@@ -364,6 +475,11 @@ def main(argv=None):
         action="store_true",
         help="同时检查记录级 patient_id / specimen / collected_at（CTX）",
     )
+    parser.add_argument(
+        "--detect-map",
+        action="store_true",
+        help="把 OMIT/SPUR 中唯一的值+单位匹配保守重分类为 MAP",
+    )
     args = parser.parse_args(argv)
 
     context_args = {}
@@ -376,6 +492,7 @@ def main(argv=None):
         flatten(args.gold_dir),
         flatten(args.pred_dir),
         load_aliases(args.aliases),
+        detect_map=args.detect_map,
         **context_args,
     )
     print_summary(result)
@@ -391,6 +508,12 @@ def main(argv=None):
                 context_path, index=False, encoding="utf-8-sig"
             )
             print(f"\n已写入：{context_path}")
+        if result["map_details"] is not None:
+            map_path = args.out_dir / "map_details.csv"
+            result["map_details"].to_csv(
+                map_path, index=False, encoding="utf-8-sig"
+            )
+            print(f"\n已写入：{map_path}")
         summary_path.write_text(
             json.dumps(result["summary"], ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",

@@ -8,7 +8,7 @@
 - 四类规则阶段报告已完成：`REPORT.md`（30/30 天花板结果 + 边界与局限）。
 - `run_eval.py` 默认评四类规则：`VAL`、`UNIT`、`OMIT`、`SPUR`；加 `--check-context` 后增加记录级 `CTX`。
 - 已做名称别名归一化、数值容差、单位写法归一化、记录级 exact 汇总。
-- **尚未实现** `MAP`；`CTX` 已完成第一次自动化运行，五类错误均为 0、30/30 条全对。30 条主评测集已完成四类规则阶段评测（与教学会话同一 `deepseek-flash`，30/30 条全对）。
+- 六类错误评定（`VAL / UNIT / OMIT / SPUR / MAP / CTX`）均已实现并用于同一批 30 条输出：六类计数均为 0，30/30 条全对；`MAP` 是后加的保守探索性规则（见下）。
 - 当前 `data/pred/` 是教学用的手写模拟输出。这里的计数只说明评分器能识别已知错误，**不是模型性能**。
 - 2027-01-01 已做首次真实模型试跑：DSH 聊天模式，与教学会话相同的 `deepseek-flash`，无联网搜索；5 条干净文本表格，15/15 个检验项目、5/5 条记录全部一致。这是**同一模型在干净上下文中的简单基线**，不是不同模型对比或完整评测。
 
@@ -30,6 +30,12 @@ python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-d
 
 ```powershell
 python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-dir results/<run_id> --check-context
+```
+
+连同保守 `MAP` 规则一起评六类：
+
+```powershell
+python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-dir results/<run_id> --check-context --detect-map
 ```
 
 运行另一组预测（例如以后某个真实模型的输出），并把结果文件写到指定目录：
@@ -97,6 +103,15 @@ python -m unittest discover -s tests -v
 - **执行差异**：为免学员反复复制，本轮由教师用独立子代理（standard preset）自动执行；会话记录显示只读取了干净工作区的 `PROMPT.txt` 一次，无其他工具调用、无联网；不是上一轮的 DSH 聊天模式，应按“自动化复测”解读，不是严格同条件对照；
 - 未改写已完成的四类阶段报告；CTX 结果与解释边界见 `run_meta.json` 与 `score_summary.json`。
 
+## MAP 扩展与六类复评
+
+- 方案：`EVAL_PROTOCOL_MAP.md` v1.0；
+- 只从**未配对**的 `OMIT` / `SPUR` 中，按唯一的值+单位匹配把一对项目重分类为 `MAP`（记 1 个）；多候选、值不符、单位不符则不强判；
+- 两边项目名已对上但值互换的情况**不自动判 MAP**，因为无法与两个独立数值错误可靠区分；这是保守下界；
+- 用已有的 CTX 输出加 `--check-context --detect-map` 复评：**六类计数均为 0，30/30 条全对**；没有新模型运行；
+- 该规则是在看到本轮全对结果之后追加的，属于探索性补充分类，不是预注册的主结果，不能把 `MAP=0` 当作已证明模型不会映射错；
+- 六类汇总：`data/model_runs/2027-01-01_subagent_ctx_eval30/score_summary_six_class.json`。
+
 ## 预测 JSON 格式
 
 每个模型输出文件应是一个 `.json`，结构如下：
@@ -124,6 +139,7 @@ python -m unittest discover -s tests -v
 - `aliases.json`：检验项目名称别名表
 - `EVAL_PROTOCOL.md`：评测方案 v1.0（样本、指标、停止规则）
 - `EVAL_PROTOCOL_CTX.md`：CTX 扩展评测方案 v1.0
+- `EVAL_PROTOCOL_MAP.md`：MAP 保守判定规则 v1.0
 - `prompts/extract_eval_set_ctx.txt`：30 条主评测集的 CTX 提示词
 - `REPORT.md`：四类规则阶段评测报告（30 条主评测集结果、边界与局限）
 - `run_eval.py`：评测器（默认四类；`--check-context` 加 CTX）
@@ -133,4 +149,4 @@ python -m unittest discover -s tests -v
 
 ## 边界
 
-这还不是完整的项目一 v1.0。四类规则在 30 条主评测集上的阶段报告已完成（`REPORT.md`）；CTX 已完成一次自动化复测且全对；`MAP`、第二模型对比与合并版报告仍待完成。
+这还不是完整的项目一 v1.0。六类评定在 30 条主评测集上均已跑通且全对，但 `MAP` 规则是后加的保守规则，`REPORT.md` 仍是四类阶段的报告；合并六类结果、第二模型对比与最终报告的边界声明仍待完成。

@@ -163,6 +163,67 @@ class EvaluateTests(unittest.TestCase):
         self.assertEqual(result["summary"]["counts"]["CTX"], 1)
         self.assertEqual(result["summary"]["exact_records"], 0)
 
+    def test_map_reclassifies_only_unique_unmatched_value_match(self):
+        gold = frame(
+            [
+                ("T1", "WBC", 6.4, "10^9/L"),
+                ("T1", "丙氨酸氨基转移酶", 35.0, "U/L"),
+            ]
+        )
+        pred = frame(
+            [
+                ("T1", "WBC", 6.4, "10^9/L"),
+                ("T1", "AST", 35.0, "U/L"),
+            ]
+        )
+        result = evaluate(
+            gold,
+            pred,
+            {"AST": "天门冬氨酸氨基转移酶"},
+            detect_map=True,
+        )
+        summary = result["summary"]
+
+        self.assertEqual(summary["counts"]["MAP"], 1)
+        self.assertEqual(summary["counts"]["OMIT"], 0)
+        self.assertEqual(summary["counts"]["SPUR"], 0)
+        self.assertEqual(summary["error_records"], 1)
+        self.assertEqual(summary["high_error_records"], 0)
+        self.assertEqual(summary["exact_records"], 0)
+        detail = result["map_details"].iloc[0]
+        self.assertEqual(detail["gold_item"], "丙氨酸氨基转移酶")
+        self.assertEqual(detail["pred_item"], "天门冬氨酸氨基转移酶")
+
+    def test_map_is_not_forced_when_value_differs(self):
+        gold = frame([("T1", "丙氨酸氨基转移酶", 35.0, "U/L")])
+        pred = frame([("T1", "AST", 36.0, "U/L")])
+        result = evaluate(
+            gold,
+            pred,
+            {"AST": "天门冬氨酸氨基转移酶"},
+            detect_map=True,
+        )
+        self.assertEqual(result["summary"]["counts"]["MAP"], 0)
+        self.assertEqual(result["summary"]["counts"]["OMIT"], 1)
+        self.assertEqual(result["summary"]["counts"]["SPUR"], 1)
+
+    def test_name_matched_swapped_values_are_not_reclassified_as_map(self):
+        gold = frame(
+            [
+                ("T1", "ALT", 35.0, "U/L"),
+                ("T1", "AST", 20.0, "U/L"),
+            ]
+        )
+        pred = frame(
+            [
+                ("T1", "ALT", 20.0, "U/L"),
+                ("T1", "AST", 35.0, "U/L"),
+            ]
+        )
+        result = evaluate(gold, pred, detect_map=True)
+        self.assertEqual(result["summary"]["counts"]["MAP"], 0)
+        self.assertEqual(result["summary"]["counts"]["VAL"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
