@@ -95,6 +95,8 @@ class EvaluateTests(unittest.TestCase):
     def test_unit_normalization_does_not_convert_amounts(self):
         self.assertEqual(norm_unit(" ×10⁹/L "), "10^9/L")
         self.assertEqual(norm_unit("10*9/L"), "10^9/L")
+        self.assertEqual(norm_unit("μmol/L"), "umol/L")
+        self.assertEqual(norm_unit("10⁹/L"), "10^9/L")
         self.assertNotEqual(norm_unit("g/dL"), norm_unit("g/L"))
 
 

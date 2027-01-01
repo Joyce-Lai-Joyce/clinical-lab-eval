@@ -35,6 +35,16 @@ python run_eval.py --pred-dir path/to/model_pred --out-dir results/model_name
 python -m unittest discover -s tests -v
 ```
 
+## 真实模型试跑材料（5 条）
+
+- `data/reports/R001.txt` 到 `R005.txt`：给模型看的教学用虚构报告原文；
+- `prompts/extract_all_reports.txt`：包含全部 5 份报告与输出格式的自包含提示词；
+- 提示词需粘贴到**干净、没有文件或代码工具访问权限的普通模型对话**中。模型只看到提示词，不应看到 gold 或评分规则；
+- 模型回复应原样保存，再用 `run_eval.py` 评分。若回复格式不符合 JSON，应记录为格式失败，不能替模型改写内容；
+- 重新生成报告与提示词：`python make_report_texts.py`。
+
+这 5 份是干净文本表格的**基线试跑**，用于走通“真实模型输出 → 自动评分”的流程，不代表完整 benchmark。当前四类评分器不检查患者、标本、时间或异常提示列。
+
 ## 预测 JSON 格式
 
 每个模型输出文件应是一个 `.json`，结构如下：

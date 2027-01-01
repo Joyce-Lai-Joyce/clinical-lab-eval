@@ -74,7 +74,8 @@ def norm_unit(unit):
     if not unit:
         return ""
     s = str(unit).strip().replace(" ", "").replace("×", "x")
-    s = s.replace("x10⁹", "10^9").replace("10*9", "10^9")
+    s = s.replace("μ", "u").replace("µ", "u")
+    s = s.replace("x10⁹", "10^9").replace("10⁹", "10^9").replace("10*9", "10^9")
     return s
 
 
