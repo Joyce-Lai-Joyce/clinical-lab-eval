@@ -1,0 +1,68 @@
+{
+  "record_id": "R015",
+  "patient_id": "P015",
+  "sex": "M",
+  "age": 70,
+  "specimen": "EDTA抗凝全血",
+  "collected_at": "2026-11-19T09:15",
+  "panel": "血常规",
+  "input_format": "formatted",
+  "results": [
+    {
+      "item": "白细胞计数",
+      "value": 2.4,
+      "unit": "10^9/L",
+      "ref_low": 3.5,
+      "ref_high": 9.5
+    },
+    {
+      "item": "红细胞计数",
+      "value": 2.85,
+      "unit": "10^12/L",
+      "ref_low": 4.3,
+      "ref_high": 5.8
+    },
+    {
+      "item": "血红蛋白",
+      "value": 86,
+      "unit": "g/L",
+      "ref_low": 130,
+      "ref_high": 175
+    },
+    {
+      "item": "血细胞比容",
+      "value": 0.26,
+      "unit": "L/L",
+      "ref_low": 0.4,
+      "ref_high": 0.5
+    },
+    {
+      "item": "平均红细胞体积",
+      "value": 91.2,
+      "unit": "fL",
+      "ref_low": 82,
+      "ref_high": 100
+    },
+    {
+      "item": "平均红细胞血红蛋白含量",
+      "value": 30.2,
+      "unit": "pg",
+      "ref_low": 27,
+      "ref_high": 34
+    },
+    {
+      "item": "平均红细胞血红蛋白浓度",
+      "value": 331,
+      "unit": "g/L",
+      "ref_low": 316,
+      "ref_high": 354
+    },
+    {
+      "item": "血小板计数",
+      "value": 42,
+      "unit": "10^9/L",
+      "ref_low": 125,
+      "ref_high": 350
+    }
+  ]
+}

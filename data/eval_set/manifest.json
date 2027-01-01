@@ -1,0 +1,214 @@
+{
+  "records": [
+    {
+      "record_id": "R006",
+      "patient_id": "P006",
+      "panel": "血常规",
+      "input_format": "clean_table",
+      "n_items": 8
+    },
+    {
+      "record_id": "R007",
+      "patient_id": "P007",
+      "panel": "血常规",
+      "input_format": "clean_table",
+      "n_items": 7
+    },
+    {
+      "record_id": "R008",
+      "patient_id": "P008",
+      "panel": "血常规",
+      "input_format": "clean_table",
+      "n_items": 6
+    },
+    {
+      "record_id": "R009",
+      "patient_id": "P009",
+      "panel": "血常规",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R010",
+      "patient_id": "P010",
+      "panel": "血常规",
+      "input_format": "clean_table",
+      "n_items": 8
+    },
+    {
+      "record_id": "R011",
+      "patient_id": "P011",
+      "panel": "血常规",
+      "input_format": "formatted",
+      "n_items": 6
+    },
+    {
+      "record_id": "R012",
+      "patient_id": "P012",
+      "panel": "血常规",
+      "input_format": "formatted",
+      "n_items": 8
+    },
+    {
+      "record_id": "R013",
+      "patient_id": "P013",
+      "panel": "血常规",
+      "input_format": "formatted",
+      "n_items": 3
+    },
+    {
+      "record_id": "R014",
+      "patient_id": "P014",
+      "panel": "血常规",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R015",
+      "patient_id": "P015",
+      "panel": "血常规",
+      "input_format": "formatted",
+      "n_items": 8
+    },
+    {
+      "record_id": "R016",
+      "patient_id": "P016",
+      "panel": "生化",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R017",
+      "patient_id": "P017",
+      "panel": "生化",
+      "input_format": "clean_table",
+      "n_items": 6
+    },
+    {
+      "record_id": "R018",
+      "patient_id": "P018",
+      "panel": "生化",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R019",
+      "patient_id": "P019",
+      "panel": "生化",
+      "input_format": "clean_table",
+      "n_items": 6
+    },
+    {
+      "record_id": "R020",
+      "patient_id": "P020",
+      "panel": "生化",
+      "input_format": "clean_table",
+      "n_items": 6
+    },
+    {
+      "record_id": "R021",
+      "patient_id": "P021",
+      "panel": "生化",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R022",
+      "patient_id": "P022",
+      "panel": "生化",
+      "input_format": "formatted",
+      "n_items": 6
+    },
+    {
+      "record_id": "R023",
+      "patient_id": "P023",
+      "panel": "生化",
+      "input_format": "formatted",
+      "n_items": 6
+    },
+    {
+      "record_id": "R024",
+      "patient_id": "P024",
+      "panel": "生化",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R025",
+      "patient_id": "P025",
+      "panel": "生化",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R026",
+      "patient_id": "P026",
+      "panel": "凝血",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R027",
+      "patient_id": "P027",
+      "panel": "凝血",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R028",
+      "patient_id": "P028",
+      "panel": "凝血",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R029",
+      "patient_id": "P029",
+      "panel": "凝血",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R030",
+      "patient_id": "P030",
+      "panel": "凝血",
+      "input_format": "clean_table",
+      "n_items": 5
+    },
+    {
+      "record_id": "R031",
+      "patient_id": "P031",
+      "panel": "凝血",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R032",
+      "patient_id": "P032",
+      "panel": "凝血",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R033",
+      "patient_id": "P033",
+      "panel": "凝血",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R034",
+      "patient_id": "P034",
+      "panel": "凝血",
+      "input_format": "formatted",
+      "n_items": 5
+    },
+    {
+      "record_id": "R035",
+      "patient_id": "P035",
+      "panel": "凝血",
+      "input_format": "formatted",
+      "n_items": 5
+    }
+  ]
+}

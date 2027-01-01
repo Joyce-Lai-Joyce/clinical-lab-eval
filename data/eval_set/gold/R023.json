@@ -1,0 +1,54 @@
+{
+  "record_id": "R023",
+  "patient_id": "P023",
+  "sex": "M",
+  "age": 55,
+  "specimen": "血清",
+  "collected_at": "2026-11-27T13:40",
+  "panel": "生化",
+  "input_format": "formatted",
+  "results": [
+    {
+      "item": "肌酐",
+      "value": 78,
+      "unit": "μmol/L",
+      "ref_low": 57,
+      "ref_high": 97
+    },
+    {
+      "item": "尿素",
+      "value": 5.9,
+      "unit": "mmol/L",
+      "ref_low": 2.6,
+      "ref_high": 7.5
+    },
+    {
+      "item": "血钾",
+      "value": 4.4,
+      "unit": "mmol/L",
+      "ref_low": 3.5,
+      "ref_high": 5.3
+    },
+    {
+      "item": "血钠",
+      "value": 142,
+      "unit": "mmol/L",
+      "ref_low": 137,
+      "ref_high": 147
+    },
+    {
+      "item": "血氯",
+      "value": 103,
+      "unit": "mmol/L",
+      "ref_low": 99,
+      "ref_high": 110
+    },
+    {
+      "item": "葡萄糖",
+      "value": 5.3,
+      "unit": "mmol/L",
+      "ref_low": 3.9,
+      "ref_high": 6.1
+    }
+  ]
+}

@@ -4,10 +4,10 @@
 
 ## 当前状态（2027-01-01）
 
-- 5 条虚构记录，每条 3 个检验项目。
+- 现有 **35 条**虚构记录：R001–R005 是试跑集，**R006–R035 是 30 条主评测集**（血常规 / 生化 / 凝血各 10 条；每类含干净表格与分段格式各 5 条）。
 - `run_eval.py` 已整合为 **v0.5 四类规则**：`VAL`、`UNIT`、`OMIT`、`SPUR`。
 - 已做名称别名归一化、数值容差、单位写法归一化、记录级 exact 汇总。
-- **尚未实现** `MAP`、`CTX`；已跑了 1 次 5 条记录的简单基线，模型对比与完整评测还没完成。
+- **尚未实现** `MAP`、`CTX`；主评测集 30 条的真实模型输出还没跑，当前完成的是 5 条试跑集。
 - 当前 `data/pred/` 是教学用的手写模拟输出。这里的计数只说明评分器能识别已知错误，**不是模型性能**。
 - 2027-01-01 已做首次真实模型试跑：DSH 聊天模式，与教学会话相同的 `deepseek-flash`，无联网搜索；5 条干净文本表格，15/15 个检验项目、5/5 条记录全部一致。这是**同一模型在干净上下文中的简单基线**，不是不同模型对比或完整评测。
 
@@ -18,6 +18,12 @@ python run_eval.py
 ```
 
 读取 `data/gold/` 和 `data/pred/`，打印四类错误计数与逐行错误清单。
+
+对 30 条主评测集评分（真实输出就绪后）：
+
+```powershell
+python run_eval.py --gold-dir data/eval_set/gold --pred-dir path/to/pred --out-dir results/<run_id>
+```
 
 运行另一组预测（例如以后某个真实模型的输出），并把结果文件写到指定目录：
 
@@ -36,7 +42,7 @@ python run_eval.py --pred-dir path/to/model_pred --out-dir results/model_name
 python -m unittest discover -s tests -v
 ```
 
-## 真实模型试跑材料（5 条）
+## 试跑集（5 条）
 
 - `data/reports/R001.txt` 到 `R005.txt`：给模型看的教学用虚构报告原文；
 - `prompts/extract_all_reports.txt`：包含全部 5 份报告与输出格式的自包含提示词；
@@ -53,6 +59,18 @@ python -m unittest discover -s tests -v
 - 解析与评分：`python import_model_run.py data/model_runs/2027-01-01_dsh_chat`，再用 `run_eval.py --pred-dir .../pred`；
 - 结果：15 个 gold 项目对齐 15 个 pred 项目，四类错误均为 0，整条完全正确 5/5；
 - 解释边界：输入是干净表格，每份只有 3 项，模型只需按表提取，因此这是简单基线；不能据此宣称模型在真实报告上可靠。
+
+## 主评测集（30 条，R006–R035）
+
+- 评测方案：`EVAL_PROTOCOL.md` v1.0；
+- 金标准：`data/eval_set/gold/`；
+- 报告原文：`data/eval_set/reports/`；
+- 元数据与分层：`data/eval_set/manifest.json`；
+- 自包含提示词：`prompts/extract_eval_set.txt`；
+- 生成脚本：`python make_eval_set.py`（报告与 gold 来自同一数据规格，不包含模型输出）；
+- 自检：`python -m unittest discover -s tests -v`，检查 30 条结构、分层，以及所有展示名称/单位能被评分器还原。
+
+主评测集须在干净的无工具聊天窗口中运行，实际输出与评分结果尚待生成。
 
 ## 预测 JSON 格式
 
@@ -73,13 +91,15 @@ python -m unittest discover -s tests -v
 
 - `data/gold/`：金标准
 - `data/pred/`：当前用于验证评分器的手写模拟输出
+- `data/eval_set/`：30 条主评测集（gold、reports、manifest）
 - `aliases.json`：检验项目名称别名表
-- `EVAL_PROTOCOL.md`：评测方案草稿（样本、指标、停止规则；待确认后执行）
+- `EVAL_PROTOCOL.md`：评测方案 v1.0（样本、指标、停止规则）
 - `run_eval.py`：评测器 v0.5（四类规则）
+- `make_eval_set.py`：主评测集生成脚本
 - `explore_step1.py` 至 `explore_step8.py`：构造评测器的教学探索脚本
 - `tests/`：评分器自检
-- `REPORT.md`：待接入真实模型并扩充数据后编写
+- `REPORT.md`：待 30 条主评测集跑完后编写
 
 ## 边界
 
-这还不是完整的项目一 v1.0。要形成可信的测评结论，还需要 30–50 条更多样的虚构记录、MAP / CTX、真实模型输出、人工核对以及明确写在报告里的局限。
+这还不是完整的项目一 v1.0。30 条主评测集已经生成，但还没有真实模型输出与评分；MAP / CTX、人工核对、正式 `REPORT.md` 与明确局限仍待完成。

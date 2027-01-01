@@ -1,0 +1,54 @@
+{
+  "record_id": "R022",
+  "patient_id": "P022",
+  "sex": "M",
+  "age": 44,
+  "specimen": "血清",
+  "collected_at": "2026-11-26T10:20",
+  "panel": "生化",
+  "input_format": "formatted",
+  "results": [
+    {
+      "item": "丙氨酸氨基转移酶",
+      "value": 96,
+      "unit": "U/L",
+      "ref_low": 7,
+      "ref_high": 40
+    },
+    {
+      "item": "天门冬氨酸氨基转移酶",
+      "value": 64,
+      "unit": "U/L",
+      "ref_low": 13,
+      "ref_high": 35
+    },
+    {
+      "item": "总胆红素",
+      "value": 18.9,
+      "unit": "μmol/L",
+      "ref_low": 3.4,
+      "ref_high": 20.5
+    },
+    {
+      "item": "直接胆红素",
+      "value": 4.0,
+      "unit": "μmol/L",
+      "ref_low": 0,
+      "ref_high": 6.8
+    },
+    {
+      "item": "白蛋白",
+      "value": 44,
+      "unit": "g/L",
+      "ref_low": 40,
+      "ref_high": 55
+    },
+    {
+      "item": "葡萄糖",
+      "value": 6.8,
+      "unit": "mmol/L",
+      "ref_low": 3.9,
+      "ref_high": 6.1
+    }
+  ]
+}

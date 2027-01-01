@@ -1,0 +1,47 @@
+{
+  "record_id": "R029",
+  "patient_id": "P029",
+  "sex": "F",
+  "age": 47,
+  "specimen": "枸橼酸钠抗凝血浆",
+  "collected_at": "2026-12-03T13:40",
+  "panel": "凝血",
+  "input_format": "clean_table",
+  "results": [
+    {
+      "item": "凝血酶原时间",
+      "value": 12.8,
+      "unit": "s",
+      "ref_low": 11,
+      "ref_high": 14
+    },
+    {
+      "item": "活化部分凝血活酶时间",
+      "value": 31.0,
+      "unit": "s",
+      "ref_low": 25,
+      "ref_high": 37
+    },
+    {
+      "item": "纤维蛋白原",
+      "value": 3.3,
+      "unit": "g/L",
+      "ref_low": 2.0,
+      "ref_high": 4.0
+    },
+    {
+      "item": "凝血酶时间",
+      "value": 17.4,
+      "unit": "s",
+      "ref_low": 14,
+      "ref_high": 21
+    },
+    {
+      "item": "D-二聚体",
+      "value": 1.85,
+      "unit": "mg/L FEU",
+      "ref_low": 0,
+      "ref_high": 0.5
+    }
+  ]
+}

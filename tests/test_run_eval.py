@@ -55,6 +55,7 @@ class EvaluateTests(unittest.TestCase):
         )
         self.assertEqual(summary["error_rows"], 3)
         self.assertEqual(summary["error_records"], 2)
+        self.assertEqual(summary["high_error_records"], 2)
         self.assertEqual(summary["exact_records"], 1)
         self.assertEqual(summary["records"], 3)
 
@@ -87,6 +88,7 @@ class EvaluateTests(unittest.TestCase):
             {"VAL": 1, "UNIT": 0, "OMIT": 0, "SPUR": 0},
         )
         self.assertEqual(summary["exact_records"], 0)
+        self.assertEqual(summary["high_error_records"], 1)
         detail = result["details"].set_index("item_norm")
         self.assertEqual(detail.loc["白细胞计数", "error"], "OK")
         self.assertEqual(detail.loc["血小板计数", "error"], "OK")
@@ -97,6 +99,9 @@ class EvaluateTests(unittest.TestCase):
         self.assertEqual(norm_unit("10*9/L"), "10^9/L")
         self.assertEqual(norm_unit("μmol/L"), "umol/L")
         self.assertEqual(norm_unit("10⁹/L"), "10^9/L")
+        self.assertEqual(norm_unit("×10¹²/L"), "10^12/L")
+        self.assertEqual(norm_unit("x10^9/L"), "10^9/L")
+        self.assertEqual(norm_unit("10*12/L"), "10^12/L")
         self.assertNotEqual(norm_unit("g/dL"), norm_unit("g/L"))
 
 

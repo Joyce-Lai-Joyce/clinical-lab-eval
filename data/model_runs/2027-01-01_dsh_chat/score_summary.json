@@ -5,6 +5,7 @@
   "aligned_rows": 15,
   "error_rows": 0,
   "error_records": 0,
+  "high_error_records": 0,
   "exact_records": 5,
   "counts": {
     "VAL": 0,

@@ -19,6 +19,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -75,7 +76,16 @@ def norm_unit(unit):
         return ""
     s = str(unit).strip().replace(" ", "").replace("×", "x")
     s = s.replace("μ", "u").replace("µ", "u")
-    s = s.replace("x10⁹", "10^9").replace("10⁹", "10^9").replace("10*9", "10^9")
+    s = s.replace("x10^", "10^")
+    s = re.sub(r"x10(?=[⁰¹²³⁴⁵⁶⁷⁸⁹])", "10", s)
+    s = re.sub(
+        r"10([⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
+        lambda m: "10^" + m.group(1).translate(
+            str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+        ),
+        s,
+    )
+    s = re.sub(r"10\*(\d+)", r"10^\1", s)
     return s
 
 
@@ -146,6 +156,8 @@ def evaluate(gold, pred, aliases=None):
     record_has_error = has_error.groupby(merged["record_id"]).any()
     exact_records = int((~record_has_error).sum())
     error_records = int(record_has_error.sum())
+    high_error = val_wrong | unit_wrong | spur
+    high_error_records = int(high_error.groupby(merged["record_id"]).any().sum())
 
     summary = {
         "records": int(len(record_has_error)),
@@ -154,6 +166,7 @@ def evaluate(gold, pred, aliases=None):
         "aligned_rows": int(len(merged)),
         "error_rows": int(has_error.sum()),
         "error_records": error_records,
+        "high_error_records": high_error_records,
         "exact_records": exact_records,
         "counts": counts,
     }
@@ -178,6 +191,7 @@ def print_summary(result):
     print(
         f"有错项目行 {summary['error_rows']} / {summary['aligned_rows']}；"
         f"有错记录 {summary['error_records']} / {summary['records']}；"
+        f"含高严重度错误的记录 {summary['high_error_records']} / {summary['records']}；"
         f"整条完全正确 {summary['exact_records']} / {summary['records']}"
     )
 
