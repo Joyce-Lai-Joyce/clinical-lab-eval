@@ -74,6 +74,7 @@ python -m unittest discover -s tests -v
 - `data/gold/`：金标准
 - `data/pred/`：当前用于验证评分器的手写模拟输出
 - `aliases.json`：检验项目名称别名表
+- `EVAL_PROTOCOL.md`：评测方案草稿（样本、指标、停止规则；待确认后执行）
 - `run_eval.py`：评测器 v0.5（四类规则）
 - `explore_step1.py` 至 `explore_step8.py`：构造评测器的教学探索脚本
 - `tests/`：评分器自检
